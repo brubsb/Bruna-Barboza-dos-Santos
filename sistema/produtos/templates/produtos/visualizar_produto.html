@@ -1,0 +1,35 @@
+{% extends 'usuarios/base.html' %}
+{% load static %}
+
+{% block title %}Visualizar Produto{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'produtos/style.css' %}">
+
+<div class="container" style="max-width:600px;">
+
+    <h2>Detalhes do Produto</h2>
+
+    <p><strong>Nome:</strong> {{ produto.nome }}</p>
+    <p><strong>Categoria:</strong> {{ produto.categoria }}</p>
+    <p><strong>Preço:</strong> R$ {{ produto.preco }}</p>
+    <p><strong>Quantidade em Estoque:</strong> {{ produto.quantidade_estoque }}</p>
+    <p><strong>Estoque Mínimo:</strong> {{ produto.estoque_minimo }}</p>
+    <p><strong>Descrição:</strong> {{ produto.descricao }}</p>
+
+    <hr>
+
+    <p><strong>Tensão:</strong> {{ produto.tensao }}</p>
+    <p><strong>Dimensões:</strong> {{ produto.dimensoes }}</p>
+    <p><strong>Resolução de Tela:</strong> {{ produto.resolucao_tela }}</p>
+    <p><strong>Armazenamento:</strong> {{ produto.armazenamento }}</p>
+    <p><strong>Conectividade:</strong> {{ produto.conectividade }}</p>
+
+    <a href="{% url 'lista_produtos' %}" class="menu-btn" style="background-color: gray;">
+        Voltar
+    </a>
+
+</div>
+
+{% endblock %}
